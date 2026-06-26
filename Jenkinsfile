@@ -2,23 +2,16 @@ pipeline {
     agent any
     
     stages {
-        stage('Clean Workspace') {
+        stage('Fresh Clone & Build') {
             steps {
-                echo 'Cleaning old workspace to avoid Git conflict...'
-                cleanWs() // Yeh command poore workspace ko ekdum chakachak saaf kar degi!
-            }
-        }
-        
-        stage('Clone Code') {
-            steps {
-                echo 'Code successfully fetched from GitHub...'
-            }
-        }
-        
-        stage('Build Docker Image') {
-            steps {
-                echo 'Building Docker Image...'
-                sh "docker build -t nadeem0601/my-devops-app:latest ."
+                echo 'Cloning Fresh Code and Building Docker Image...'
+                // Ek hi baar mein fresh clone aur build bina kisi cache ke
+                sh """
+                rm -rf Test_DevOps
+                git clone https://github.com/nadeem0601/Test_DevOps.git
+                cd Test_DevOps
+                docker build -t nadeem0601/my-devops-app:latest .
+                """
             }
         }
     }
