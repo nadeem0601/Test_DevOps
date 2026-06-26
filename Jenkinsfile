@@ -1,6 +1,10 @@
 pipeline {
     agent any
     
+    tools {
+        dockerTool 'default'
+    }
+    
     stages {
         stage('Clone Code') {
             steps {
@@ -11,7 +15,6 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo 'Building Docker Image...'
-                // Isme hum tumhare Docker Hub username 'nadeem0601' ka use kar rahe hain
                 sh "docker build -t nadeem0601/my-devops-app:latest ."
             }
         }
